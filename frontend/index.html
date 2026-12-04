@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCAM PALADIN — AI-Powered Scam Detection & Protection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation (Desktop & Tablet Drawer) -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" data-route="dashboard" aria-label="SCAM PALADIN Home">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">SCAM PALADIN</span>
+            <span class="brand-tag">CYBER DEFENSE AI</span>
+          </span>
+        </a>
+        <button class="icon-btn sidebar-close-btn" id="sidebar-close-btn" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-group-label">Overview</div>
+          <button class="nav-item active" data-route="dashboard" aria-current="page">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+            <span>Dashboard</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Threat Scanners</div>
+          <button class="nav-item" data-route="url-scanner">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>URL Scanner</span>
+          </button>
+          <button class="nav-item" data-route="message-scanner">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Message Scanner</span>
+          </button>
+          <button class="nav-item" data-route="email-scanner">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Email Phishing</span>
+          </button>
+          <button class="nav-item" data-route="qr-scanner">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+            <span>QR Code Scanner</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Intelligence</div>
+          <button class="nav-item" data-route="scan-history">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Scan History</span>
+            <span class="nav-badge" id="history-count-badge">6</span>
+          </button>
+          <button class="nav-item" data-route="recommendations">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            <span>Security Recs</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="engine-status-card">
+          <div class="engine-status-row">
+            <span class="status-dot pulse" aria-hidden="true"></span>
+            <span class="engine-title">AI Engine v2.4</span>
+          </div>
+          <p class="engine-sub">Real-time heuristics active</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Top Utility Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+          <button class="command-search-trigger" id="command-search-trigger" aria-label="Open quick search (Ctrl+K)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Search scans, domains, or tools...</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+        </div>
+
+        <div class="topbar-right">
+          <div class="ai-pill" title="Paladin AI Shield Online">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>AI Shield Active</span>
+          </div>
+          <button class="btn btn-primary btn-sm" id="topbar-quick-scan-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Quick Scan</span>
+          </button>
+          <div class="user-avatar" title="Security Analyst" aria-label="User profile">SP</div>
+        </div>
+      </header>
+
+      <!-- Live Screen-Reader Announcements -->
+      <div id="sr-live-polite" class="sr-only" aria-live="polite"></div>
+      <div id="sr-live-assertive" class="sr-only" aria-live="assertive"></div>
+
+      <!-- Main View Container -->
+      <main class="main-content" id="main-content" tabindex="-1">
+
+        <!-- 1. DASHBOARD VIEW -->
+        <section class="view active" id="view-dashboard" aria-labelledby="heading-dashboard">
+          <div class="page-header">
+            <div>
+              <h1 id="heading-dashboard">Security Command Dashboard</h1>
+              <p class="page-subtitle">Real-time threat telemetry, AI detection metrics, and active protection posture.</p>
+            </div>
+            <div class="page-actions">
+              <div class="segmented-control" role="group" aria-label="Telemetry timeframe">
+                <button class="seg-btn active" data-range="7d">7D</button>
+                <button class="seg-btn" data-range="30d">30D</button>
+                <button class="seg-btn" data-range="90d">90D</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Grid -->
+          <div class="kpi-grid">
+            <article class="card kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Total Scans</span>
+                <span class="kpi-icon info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+              </div>
+              <div class="kpi-value" id="kpi-total-scans">12,480</div>
+              <div class="kpi-meta"><span class="delta positive">+14.2%</span> vs last period</div>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Threats Blocked</span>
+                <span class="kpi-icon danger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span>
+              </div>
+              <div class="kpi-value text-danger" id="kpi-threats-blocked">342</div>
+              <div class="kpi-meta"><span class="delta danger">2.7%</span> critical block rate</div>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Suspicious Flagged</span>
+                <span class="kpi-icon warning"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+              </div>
+              <div class="kpi-value text-warning" id="kpi-suspicious">189</div>
+              <div class="kpi-meta"><span class="delta warning">18</span> pending review</div>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Protection Score</span>
+                <span class="kpi-icon safe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              </div>
+              <div class="kpi-value text-safe" id="kpi-protection-score">94<span class="kpi-unit">/100</span></div>
+              <div class="kpi-meta"><span class="delta positive">Strong</span> posture rating</div>
+            </article>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="dashboard-charts-grid">
+            <article class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Threat Telemetry</h2>
+                  <p class="card-subtitle">Daily scan volume categorized by AI verdict</p>
+                </div>
+                <div class="chart-legend" aria-label="Chart legend">
+                  <span class="legend-item"><i class="dot safe"></i>Safe</span>
+                  <span class="legend-item"><i class="dot warning"></i>Suspicious</span>
+                  <span class="legend-item"><i class="dot danger"></i>Malicious</span>
+                </div>
+              </div>
+              <div class="chart-container" id="telemetry-chart-container" role="img" aria-label="Threat telemetry bar chart showing safe, suspicious, and malicious scans over time"></div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Vector Breakdown</h2>
+                  <p class="card-subtitle">Detected threats by attack channel</p>
+                </div>
+              </div>
+              <div class="donut-layout">
+                <div class="donut-svg-wrap" id="channel-donut-container" role="img" aria-label="Donut chart of threats by channel"></div>
+                <div class="donut-legend" id="channel-donut-legend"></div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Bottom Row: Recent Detections & Quick Launch -->
+          <div class="dashboard-bottom-grid">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Recent Threat Detections</h2>
+                  <p class="card-subtitle">Latest high-risk and suspicious payloads analyzed</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-route="scan-history">View All</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Payload</th>
+                      <th>Channel</th>
+                      <th>Risk Score</th>
+                      <th>Verdict</th>
+                      <th>Time</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboard-recent-tbody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Quick Scan Launchers</h2>
+                  <p class="card-subtitle">Jump directly to a specialized AI scanner</p>
+                </div>
+              </div>
+              <div class="quick-launch-list">
+                <button class="quick-launch-item" data-route="url-scanner">
+                  <span class="ql-icon info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+                  <span class="ql-text"><strong>URL Scanner</strong><small>Inspect redirects, SSL &amp; domain age</small></span>
+                  <span class="ql-arrow">→</span>
+                </button>
+                <button class="quick-launch-item" data-route="message-scanner">
+                  <span class="ql-icon warning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="ql-text"><strong>Message Scanner</strong><small>Detect SMS &amp; chat social engineering</small></span>
+                  <span class="ql-arrow">→</span>
+                </button>
+                <button class="quick-launch-item" data-route="email-scanner">
+                  <span class="ql-icon danger"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+                  <span class="ql-text"><strong>Email Phishing</strong><small>Verify SPF/DKIM/DMARC &amp; links</small></span>
+                  <span class="ql-arrow">→</span>
+                </button>
+                <button class="quick-launch-item" data-route="qr-scanner">
+                  <span class="ql-icon safe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/></svg></span>
+                  <span class="ql-text"><strong>QR Code Scanner</strong><small>Decode &amp; sandbox quishing payloads</small></span>
+                  <span class="ql-arrow">→</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 2. URL SCANNER VIEW -->
+        <section class="view" id="view-url-scanner" aria-labelledby="heading-url">
+          <div class="page-header">
+            <div>
+              <h1 id="heading-url">URL &amp; Link Scanner</h1>
+              <p class="page-subtitle">Analyze suspicious links for phishing, typosquatting, redirect chains, and malware hosting.</p>
+            </div>
+          </div>
+
+          <article class="card scanner-card">
+            <form id="url-scan-form" class="scanner-form">
+              <label for="url-input" class="form-label">Target URL to Inspect</label>
+              <div class="input-action-row">
+                <input type="url" id="url-input" class="input mono" placeholder="https://example.com/verify-account" required />
+                <button type="submit" class="btn btn-primary">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <span>Analyze URL</span>
+                </button>
+              </div>
+              <div class="sample-chips">
+                <span class="chips-label">Try sample:</span>
+                <button type="button" class="chip-btn" data-sample-url="https://paypa1-security-update.xyz/login">Phishing Sample</button>
+                <button type="button" class="chip-btn" data-sample-url="http://bit.ly/3x-urgent-claim">Suspicious Shortlink</button>
+                <button type="button" class="chip-btn" data-sample-url="https://github.com/security">Verified Safe URL</button>
+              </div>
+            </form>
+          </article>
+
+          <div id="url-scan-progress" class="scan-progress-box" hidden></div>
+          <div id="url-scan-result" class="scan-result-container" hidden></div>
+        </section>
+
+        <!-- 3. MESSAGE SCANNER VIEW -->
+        <section class="view" id="view-message-scanner" aria-labelledby="heading-message">
+          <div class="page-header">
+            <div>
+              <h1 id="heading-message">SMS &amp; Message Scanner</h1>
+              <p class="page-subtitle">Detect smishing, WhatsApp/Telegram impersonation, urgency manipulation, and embedded scam links.</p>
+            </div>
+          </div>
+
+          <article class="card scanner-card">
+            <form id="message-scan-form" class="scanner-form">
+              <label for="message-input" class="form-label">Paste Suspicious Message Content</label>
+              <textarea id="message-input" class="textarea" rows="5" placeholder="Paste the SMS, WhatsApp, or DM text here..." required></textarea>
+              <div class="form-footer-row">
+                <div class="sample-chips">
+                  <span class="chips-label">Try sample:</span>
+                  <button type="button" class="chip-btn" data-sample-msg="URGENT: Your bank account has been suspended due to unusual activity. Verify your identity within 2 hours at https://secure-bank-verify-now.xyz/auth or lose access.">Bank Smishing</button>
+                  <button type="button" class="chip-btn" data-sample-msg="Hi Mom, my phone broke and I'm texting from a friend's number. Can you send $450 via gift card or Zelle urgently?">Impersonation Scam</button>
+                  <button type="button" class="chip-btn" data-sample-msg="Your dentist appointment with Dr. Patel is confirmed for tomorrow at 2:30 PM. Reply C to confirm.">Legitimate SMS</button>
+                </div>
+                <button type="submit" class="btn btn-primary">Analyze Message</button>
+              </div>
+            </form>
+          </article>
+
+          <div id="message-scan-progress" class="scan-progress-box" hidden></div>
+          <div id="message-scan-result" class="scan-result-container" hidden></div>
+        </section>
+
+        <!-- 4. EMAIL PHISHING SCANNER VIEW -->
+        <section class="view" id="view-email-scanner" aria-labelledby="heading-email">
+          <div class="page-header">
+            <div>
+              <h1 id="heading-email">Email Phishing Scanner</h1>
+              <p class="page-subtitle">Inspect sender authenticity (SPF/DKIM/DMARC), display-name spoofing, and embedded phishing links.</p>
+            </div>
+          </div>
+
+          <article class="card scanner-card">
+            <form id="email-scan-form" class="scanner-form">
+              <div class="two-col-inputs">
+                <div>
+                  <label for="email-sender" class="form-label">Sender Address / Display Name</label>
+                  <input type="text" id="email-sender" class="input mono" placeholder="Microsoft Security <alert@micr0soft-support.ru>" required />
+                </div>
+                <div>
+                  <label for="email-subject" class="form-label">Email Subject</label>
+                  <input type="text" id="email-subject" class="input" placeholder="Action Required: Unusual Sign-in Activity" required />
+                </div>
+              </div>
+              <div>
+                <label for="email-body" class="form-label">Email Body / Raw Headers</label>
+                <textarea id="email-body" class="textarea" rows="5" placeholder="Paste email body or raw .eml headers..." required></textarea>
+              </div>
+              <div class="form-footer-row">
+                <div class="sample-chips">
+                  <span class="chips-label">Try sample:</span>
+                  <button type="button" class="chip-btn" data-sample-email="spoof">Spoofed IT Alert</button>
+                  <button type="button" class="chip-btn" data-sample-email="clean">Verified Receipt</button>
+                </div>
+                <button type="submit" class="btn btn-primary">Inspect Email</button>
+              </div>
+            </form>
+          </article>
+
+          <div id="email-scan-progress" class="scan-progress-box" hidden></div>
+          <div id="email-scan-result" class="scan-result-container" hidden></div>
+        </section>
+
+        <!-- 5. QR CODE SCANNER VIEW -->
+        <section class="view" id="view-qr-scanner" aria-labelledby="heading-qr">
+          <div class="page-header">
+            <div>
+              <h1 id="heading-qr">QR Code ("Quishing") Scanner</h1>
+              <p class="page-subtitle">Safely decode QR code images or camera feeds in a sandbox before any redirect occurs.</p>
+            </div>
+          </div>
+
+          <div class="qr-grid">
+            <article class="card scanner-card">
+              <h2 class="card-title">Upload or Simulate QR Payload</h2>
+              <p class="card-subtitle">Upload a QR image file, paste a screenshot, or test a simulated QR decode.</p>
+
+              <div class="qr-dropzone" id="qr-dropzone" tabindex="0" role="button" aria-label="Upload QR code image">
+                <input type="file" id="qr-file-input" accept="image/*" hidden />
+                <div class="qr-viewfinder" aria-hidden="true">
+                  <span class="corner tl"></span><span class="corner tr"></span>
+                  <span class="corner bl"></span><span class="corner br"></span>
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/></svg>
+                </div>
+                <p class="dropzone-title">Drop QR image here or <span class="text-accent">browse file</span></p>
+                <p class="dropzone-sub">PNG, JPG, WebP supported · Decoded locally</p>
+              </div>
+
+              <div class="qr-manual-box">
+                <label for="qr-manual-input" class="form-label">Or Test Decoded QR String</label>
+                <div class="input-action-row">
+                  <input type="text" id="qr-manual-input" class="input mono" placeholder="https://parking-fine-pay.cc/ticket/8812" />
+                  <button type="button" class="btn btn-primary" id="qr-analyze-btn">Inspect Payload</button>
+                </div>
+                <div class="sample-chips">
+                  <span class="chips-label">Simulate QR:</span>
+                  <button type="button" class="chip-btn" data-sample-qr="https://parking-fine-pay.cc/ticket/8812">Parking Quishing</button>
+                  <button type="button" class="chip-btn" data-sample-qr="https://docs.python.org/3/">Safe Docs QR</button>
+                </div>
+              </div>
+            </article>
+
+            <div id="qr-scan-result-wrap">
+              <article class="card empty-state-card" id="qr-empty-state">
+                <div class="empty-icon" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h3>Sandbox Ready</h3>
+                <p>Upload a QR image or select a sample payload to inspect its destination safely without opening it.</p>
+              </article>
+              <div id="qr-scan-progress" class="scan-progress-box" hidden></div>
+              <div id="qr-scan-result" class="scan-result-container" hidden></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. SCAN HISTORY VIEW -->
+        <section class="view" id="view-scan-history" aria-labelledby="heading-history">
+          <div class="page-header">
+            <div>
+              <h1 id="heading-history">Scan History &amp; Audit Log</h1>
+              <p class="page-subtitle">Search, filter, and inspect every URL, message, email, and QR code analyzed by SCAM PALADIN.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary btn-sm" id="export-history-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span>Export CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <article class="card">
+            <div class="filter-bar">
+              <div class="filter-search">
+                <input type="search" id="history-search" class="input" placeholder="Filter by URL, sender, domain, or keyword..." aria-label="Search scan history" />
+              </div>
+              <div class="filter-selects">
+                <select id="history-type-filter" class="select" aria-label="Filter by scanner type">
+                  <option value="all">All Channels</option>
+                  <option value="URL">URL Scanner</option>
+                  <option value="Message">Message</option>
+                  <option value="Email">Email</option>
+                  <option value="QR">QR Code</option>
+                </select>
+                <select id="history-risk-filter" class="select" aria-label="Filter by risk verdict">
+                  <option value="all">All Verdicts</option>
+                  <option value="malicious">Malicious</option>
+                  <option value="suspicious">Suspicious</option>
+                  <option value="safe">Safe</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Target / Payload</th>
+                    <th>Channel</th>
+                    <th>Risk Score</th>
+                    <th>Verdict</th>
+                    <th>Timestamp</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="history-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- 7. SECURITY RECOMMENDATIONS VIEW -->
+        <section class="view" id="view-recommendations" aria-labelledby="heading-recs">
+          <div class="page-header">
+            <div>
+              <h1 id="heading-recs">Security Recommendations</h1>
+              <p class="page-subtitle">Prioritized hardening actions tailored to your recent threat detections.</p>
+            </div>
+          </div>
+
+          <article class="card posture-banner">
+            <div class="posture-info">
+              <div class="posture-label">Overall Defense Posture</div>
+              <div class="posture-score-row">
+                <span class="posture-score" id="recs-posture-score">94%</span>
+                <span class="badge badge-safe">Protected</span>
+              </div>
+              <p class="posture-desc" id="recs-posture-desc">Complete remaining high-priority actions to harden your accounts against phishing and credential theft.</p>
+            </div>
+            <div class="posture-progress-wrap">
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="94" id="recs-progress-bar">
+                <div class="progress-fill" id="recs-progress-fill" style="width: 94%"></div>
+              </div>
+              <div class="posture-counts" id="recs-counts">4 of 6 completed</div>
+            </div>
+          </article>
+
+          <div class="filter-pills" role="group" aria-label="Filter recommendations by priority">
+            <button class="pill-btn active" data-rec-filter="all">All Actions</button>
+            <button class="pill-btn" data-rec-filter="critical">Critical</button>
+            <button class="pill-btn" data-rec-filter="recommended">Recommended</button>
+            <button class="pill-btn" data-rec-filter="completed">Completed</button>
+          </div>
+
+          <div class="recs-grid" id="recs-grid"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button class="mb-item active" data-route="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+      <span>Dashboard</span>
+    </button>
+    <button class="mb-item" data-route="url-scanner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      <span>URL</span>
+    </button>
+    <button class="mb-item" data-route="message-scanner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Message</span>
+    </button>
+    <button class="mb-item" data-route="qr-scanner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/></svg>
+      <span>QR</span>
+    </button>
+    <button class="mb-item" id="mobile-more-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- Slide-Over Detail Drawer (for Scan History & Recent Threats) -->
+  <div class="drawer-backdrop" id="detail-drawer-backdrop" hidden>
+    <aside class="detail-drawer" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-header">
+        <h2 id="drawer-title">Scan Intelligence Report</h2>
+        <button class="icon-btn" id="drawer-close-btn" aria-label="Close report">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- Command Palette Modal (Ctrl+K) -->
+  <div class="modal-backdrop" id="command-modal-backdrop" hidden>
+    <div class="command-modal" role="dialog" aria-modal="true" aria-label="Quick navigation">
+      <div class="command-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="command-input" placeholder="Jump to scanner or search past scans..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="command-results" id="command-results"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
